@@ -3,7 +3,8 @@ import Hls from 'hls.js';
 import { createFile, type ISOFile } from 'mp4box';
 
 interface ClipConfig {
-  url: string;
+  ts_url: string;
+  mp4_url: string;
   duration: number;
 }
 
@@ -242,8 +243,7 @@ export function MP4HLSPlayer({ configUrl = '/clips/clips.json' }: MP4HLSPlayerPr
 
         // Get MP4 URLs
         const mp4Urls = config.clips.map((clip) => {
-          const url = clip.url.startsWith('http') ? clip.url : `${window.location.origin}${clip.url}`;
-          return url.replace('.ts', '.mp4');
+          return clip.mp4_url.startsWith('http') ? clip.mp4_url : `${window.location.origin}${clip.mp4_url}`;
         });
 
         // Convert each MP4 to fMP4

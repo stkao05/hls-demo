@@ -1,7 +1,7 @@
 {
   "clips": [
-    { "url": "/clips/clip1.ts", "duration": 2.121333 },
-    { "url": "/clips/clip2.ts", "duration": 4.021333 },
-    { "url": "/clips/clip3.ts", "duration": 5.121333 }
+    { "ts_url": "/clips/clip1.ts", "mp4_url": "/clips/clip1.mp4", "duration": 2.121333 },
+    { "ts_url": "/clips/clip2.ts", "mp4_url": "/clips/clip2.mp4", "duration": 4.021333 },
+    { "ts_url": "/clips/clip3.ts", "mp4_url": "/clips/clip3.mp4", "duration": 5.121333 }
   ]
 }

@@ -1,10 +1,15 @@
 import { useRef, useEffect, useState } from 'react';
 import Hls from 'hls.js';
-import type { ClipMetadata } from '../utils/generateM3U8';
 import { createM3U8BlobUrl } from '../utils/generateM3U8';
 
+interface ClipConfig {
+  ts_url: string;
+  mp4_url: string;
+  duration: number;
+}
+
 interface ClipsConfig {
-  clips: ClipMetadata[];
+  clips: ClipConfig[];
 }
 
 interface HLSPlayerProps {
@@ -55,10 +60,10 @@ export function HLSPlayer({ configUrl = '/clips/clips.json' }: HLSPlayerProps) {
 
         // Convert relative URLs to absolute URLs (required for Blob-based M3U8)
         const clipsWithAbsoluteUrls = config.clips.map((clip) => ({
-          ...clip,
-          url: clip.url.startsWith('http')
-            ? clip.url
-            : `${window.location.origin}${clip.url}`,
+          url: clip.ts_url.startsWith('http')
+            ? clip.ts_url
+            : `${window.location.origin}${clip.ts_url}`,
+          duration: clip.duration,
         }));
 
         // Generate M3U8 blob URL
