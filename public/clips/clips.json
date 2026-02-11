@@ -1,0 +1,7 @@
+{
+  "clips": [
+    { "url": "/clips/clip1.ts", "duration": 2.121333 },
+    { "url": "/clips/clip2.ts", "duration": 4.021333 },
+    { "url": "/clips/clip3.ts", "duration": 5.121333 }
+  ]
+}
