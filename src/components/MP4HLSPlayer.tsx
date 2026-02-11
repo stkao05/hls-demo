@@ -381,10 +381,6 @@ export function MP4HLSPlayer({ configUrl = '/clips/clips.json' }: MP4HLSPlayerPr
       >
         Your browser does not support video playback.
       </video>
-      <div className="player-warning">
-        This converts MP4 → fMP4 in browser, then plays via HLS. 
-        Works on desktop browsers. iOS requires native fMP4 files.
-      </div>
     </div>
   );
 }

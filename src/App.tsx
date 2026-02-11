@@ -43,8 +43,8 @@ function App() {
         )}
       </div>
 
-      {playerType === 'hls' && <HLSPlayer />}
-      {playerType === 'mp4hls' && <MP4HLSPlayer />}
+      {playerType === 'hls' && <HLSPlayer configUrl="/clips2/clips.json" />}
+      {playerType === 'mp4hls' && <MP4HLSPlayer configUrl="/clips2/clips.json" />}
     </div>
   );
 }
