@@ -72,6 +72,13 @@ export function HLSPlayer({ configUrl = '/clips/clips.json' }: HLSPlayerProps) {
 
         console.log('Generated M3U8 playlist from config:', clipsWithAbsoluteUrls);
 
+        const videoElement = videoRef.current;
+        if (!videoElement) {
+          setError('Video element not available');
+          setIsLoading(false);
+          return;
+        }
+
         if (Hls.isSupported()) {
           // Use hls.js for browsers that support MSE
           const hls = new Hls({
@@ -79,7 +86,7 @@ export function HLSPlayer({ configUrl = '/clips/clips.json' }: HLSPlayerProps) {
           });
 
           hls.loadSource(blobUrl);
-          hls.attachMedia(video);
+          hls.attachMedia(videoElement);
 
           hls.on(Hls.Events.MANIFEST_PARSED, () => {
             console.log('HLS manifest loaded (dynamic)');
@@ -107,14 +114,14 @@ export function HLSPlayer({ configUrl = '/clips/clips.json' }: HLSPlayerProps) {
           });
 
           hlsRef.current = hls;
-        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        } else if (videoElement.canPlayType('application/vnd.apple.mpegurl')) {
           // Fallback to native HLS for iOS Safari
-          video.src = blobUrl;
+          videoElement.src = blobUrl;
           setIsLoading(false);
 
-          video.addEventListener('error', () => {
-            if (video.error) {
-              setError(`Video error: ${video.error.message}`);
+          videoElement.addEventListener('error', () => {
+            if (videoElement.error) {
+              setError(`Video error: ${videoElement.error.message}`);
             }
           });
         } else {
