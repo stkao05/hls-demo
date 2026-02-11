@@ -30,15 +30,13 @@ function App() {
       <div className="player-description">
         {playerType === 'hls' && (
           <p>
-            <strong>HLS + TS Files:</strong> Uses pre-existing .ts files. 
-            Generates M3U8 playlist dynamically and plays via hls.js.
-            Works on all platforms including iOS.
+            <strong>HLS + TS Files:</strong> Requires server to generate the .ts files (remux operation, fast to generate from mp4)
           </p>
         )}
         {playerType === 'mp4hls' && (
           <p>
-            <strong>HLS + MP4 Files:</strong> Converts MP4 to fMP4 using mp4box.js,
-            then generates HLS playlist with EXT-X-MAP. Plays via hls.js.
+            <strong>HLS + MP4 Files:</strong> Everything is done on the front end. Converts MP4 to fMP4 using mp4box.js,
+            Plays via hls.js.
           </p>
         )}
       </div>
